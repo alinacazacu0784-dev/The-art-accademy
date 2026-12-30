@@ -32,3 +32,15 @@
 .step-footer>span{font-size:9px;letter-spacing:1px;color:#7a806e}
 .step-footer button{border:0;background:#20231f;color:#fff;padding:13px 17px;font:700 9px 'DM Sans',sans-serif;cursor:pointer}
 @media(max-width:520px){.lesson-steps{padding:16px}.lesson-step-tabs{gap:5px}.lesson-step-tabs button{padding:10px 5px;font-size:8px}}
+
+.final-artwork-panel{margin-top:24px;padding:22px;background:#eef0e7;border:1px solid #dfe3d4}
+.final-artwork-panel[hidden]{display:none}
+.final-artwork-panel h3{font:600 25px 'Playfair Display',serif;color:#20231f;margin:10px 0}
+.final-artwork-panel>p{font-size:11px;line-height:1.8;color:#686d63}
+.final-upload-label{display:block;margin:16px 0 8px;font-size:9px;font-weight:700;letter-spacing:1px;color:#686d63}
+#finalArtworkFile{display:block;width:100%;padding:12px;background:#fff;border:1px dashed #bfc4ae;font-size:11px}
+.final-artwork-preview{display:none;margin-top:14px;max-width:260px}
+.final-artwork-preview.visible{display:block}
+.final-artwork-preview img{display:block;width:100%;max-height:240px;object-fit:contain;background:#fff}
+.final-artwork-status{font-size:10px!important;color:#737b64!important;margin:12px 0}
+.final-artwork-panel .primary-button{border:0;background:#20231f;color:#fff;padding:13px 18px;font:700 9px 'DM Sans',sans-serif;cursor:pointer}
