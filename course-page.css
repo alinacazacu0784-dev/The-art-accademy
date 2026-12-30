@@ -18,3 +18,17 @@
 .share-submit{margin-top:16px;border:0;background:#20231f;color:#fff;padding:13px 17px;font:700 9px 'DM Sans',sans-serif;letter-spacing:.5px;cursor:pointer}
 .share-submit:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:760px){.lesson-share{padding:18px}}
+
+.lesson-steps{margin-top:30px;padding:24px;background:#f8f7f2;border:1px solid #e6e5dc}
+.step-heading p{font-size:11px;line-height:1.7;color:#686d63;margin:8px 0 18px}
+.lesson-step-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.lesson-step-tabs button{border:1px solid #e2e2d8;background:#fff;padding:13px 8px;text-align:left;font:700 9px 'DM Sans',sans-serif;letter-spacing:.5px;color:#666;cursor:pointer}
+.lesson-step-tabs button span{display:block;color:#9aa47a;font-size:15px;margin-bottom:5px}
+.lesson-step-tabs button.active{background:#e9ecdf;border-color:#aab58a;color:#20231f}
+.lesson-step-content{background:#fff;padding:18px 20px;font-size:13px;line-height:1.85;color:#62665d;min-height:120px}
+.lesson-step-content h3{font:600 21px 'Playfair Display',serif;color:#20231f;margin:10px 0}
+.lesson-step-content li{margin-bottom:8px}
+.step-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.step-footer>span{font-size:9px;letter-spacing:1px;color:#7a806e}
+.step-footer button{border:0;background:#20231f;color:#fff;padding:13px 17px;font:700 9px 'DM Sans',sans-serif;cursor:pointer}
+@media(max-width:520px){.lesson-steps{padding:16px}.lesson-step-tabs{gap:5px}.lesson-step-tabs button{padding:10px 5px;font-size:8px}}
