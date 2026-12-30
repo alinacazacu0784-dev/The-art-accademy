@@ -55,7 +55,7 @@ let currentCourse="color",currentLesson=0;
 function openCourse(key,index=0){currentCourse=key;currentLesson=index;const c=courses[key];$("lessonModal").classList.add("open");$("lessonModal").setAttribute("aria-hidden","false");renderLesson();document.body.style.overflow="hidden"}
 function renderLesson(){const c=courses[currentCourse],l=c.lessons[currentLesson],done=(state.done[currentCourse]||[]).includes(currentLesson);$("lessonKicker").textContent="THE ART ACADEMY / "+c.title.toUpperCase()+" / LESSON "+String(currentLesson+1).padStart(2,"0");$("lessonTitle").textContent=l[0];$("lessonCopy").innerHTML=l[1].trim().startsWith("<")?l[1]:"<p>"+l[1]+"</p>";$("lessonTip").textContent=l[2];$("lessonProgress").style.width=((currentLesson+1)/3*100)+"%";$("completeLesson").textContent=done?"Completed ✓":"Mark as complete ↗";$("previousLesson").disabled=currentLesson===0;$("nextLesson").disabled=currentLesson===2;$("nextLesson").style.opacity=currentLesson===2?".35":"1"}
 function closeCourse(){$("lessonModal").classList.remove("open");$("lessonModal").setAttribute("aria-hidden","true");document.body.style.overflow="";render()}
-document.querySelectorAll("[data-open-course]").forEach(b=>b.addEventListener("click",()=>openCourse(b.dataset.openCourse)));
+document.querySelectorAll("[data-open-course]").forEach(b=>b.addEventListener("click",()=>{window.location.href="course.html?course="+encodeURIComponent(b.dataset.openCourse)}));
 $("closeLesson").addEventListener("click",closeCourse);
 $("lessonModal").addEventListener("click",e=>{if(e.target===$("lessonModal"))closeCourse()});
 $("previousLesson").addEventListener("click",()=>{if(currentLesson>0){currentLesson--;renderLesson()}});
