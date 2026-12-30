@@ -18,21 +18,22 @@ painting:{title:'Painting Basics',intro:'Get to know your materials, explore bru
 const params=new URLSearchParams(location.search),key=params.get('course')||'color',course=curriculum[key]||curriculum.color;let current=0;let done=[];try{done=JSON.parse(localStorage.getItem('taa-course-'+key)||'[]')}catch(e){}
 const $=id=>document.getElementById(id);
 $('courseTitle').innerHTML=course.title==='Color Theory'?'Color <em>Theory</em>':course.title==='Drawing Essentials'?'Drawing <em>Essentials</em>':'Painting <em>Basics</em>';$('courseIntro').textContent=course.intro;$('courseEyebrow').textContent='THE ACADEMY / COURSE '+({color:'01',drawing:'02',painting:'03'}[key]);document.title=course.title+' — The Art Academy';
-let selectedArtwork=null;
-function setupArtbook(){
- const input=document.getElementById('artworkFile'),preview=document.getElementById('artworkPreview'),image=document.getElementById('artworkPreviewImage'),name=document.getElementById('artworkTitle'),status=document.getElementById('artworkStatus'),send=document.getElementById('prepareArtwork');
- if(!input||input.dataset.ready)return;input.dataset.ready='1';
- input.addEventListener('change',()=>{
-  const file=input.files&&input.files[0];selectedArtwork=null;
-  if(!file){preview.classList.remove('visible');send.disabled=true;return;}
-  if(!file.type.startsWith('image/')){status.textContent='Please choose an image file.';input.value='';send.disabled=true;return;}
-  if(file.size>5*1024*1024){status.textContent='Please choose an image smaller than 5 MB.';input.value='';send.disabled=true;return;}
-  const reader=new FileReader();reader.onload=()=>{selectedArtwork=reader.result;image.src=selectedArtwork;preview.classList.add('visible');status.textContent='Image ready. Add an optional title, then prepare your contribution.';send.disabled=false};reader.readAsDataURL(file);
- });
- send.addEventListener('click',()=>{
-  if(!selectedArtwork)return;
-  status.textContent='Your image is ready for the '+course.title+' · '+course.lessons[current].title+' Student Artbook. Public submission will be enabled when student accounts and the reviewed online gallery are connected.';
- });
+let activeStep=0;
+function makeSteps(markup){
+ const holder=document.createElement('div');holder.innerHTML=markup;
+ const nodes=[...holder.childNodes].filter(n=>n.nodeType===1 || (n.nodeType===3 && n.textContent.trim()));
+ const groups=[[],[],[]];
+ nodes.forEach((node,i)=>{const index=Math.min(2,Math.floor(i*3/Math.max(nodes.length,1)));groups[index].push(node.outerHTML??node.textContent)});
+ return groups.map(g=>g.join(''));
 }
-function render(){const lesson=course.lessons[current];$('lessonNav').innerHTML=course.lessons.map((l,i)=>'<button type="button" class="'+(i===current?'active ':'')+(done.includes(i)?'done':'')+'" data-index="'+i+'"><span>'+(done.includes(i)?'✓':String(i+1).padStart(2,'0'))+'</span>'+l.title+'</button>').join('');$('lessonNumber').textContent='LESSON '+String(current+1).padStart(2,'0');$('lessonStatus').textContent=done.includes(current)?'COMPLETED ✓':'NOT COMPLETED';$('lessonTitle').textContent=lesson.title;$('lessonBody').innerHTML='<figure class="lesson-visual"><img src="https://raw.githubusercontent.com/alinacazacu0784-dev/The-art-accademy/main/images/lessons/'+({color:['color-wheel.svg','warm-cool.svg','harmony-contrast.svg'],drawing:['simple-shapes.svg','line-contour-gesture.svg','light-shadow.svg'],painting:['painting-materials.svg','brushwork-texture.svg','layers-finishing.svg']}[key][current])+'" alt="Illustration: '+lesson.title+'" loading="lazy"></figure>'+lesson.body;$('lessonExercise').textContent=lesson.exercise;$('completeLesson').textContent=done.includes(current)?'Completed ✓':'Mark as complete ↗';$('prevLesson').disabled=current===0;$('nextLesson').disabled=current===2;$('progressLabel').textContent=done.length+' / 3 completed';$('courseProgress').style.width=(done.length/3*100)+'%'}
-$('lessonNav').addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(b){current=Number(b.dataset.index);render()}});$('prevLesson').addEventListener('click',()=>{if(current>0){current--;render()}});$('nextLesson').addEventListener('click',()=>{if(current<2){current++;render()}});$('completeLesson').addEventListener('click',()=>{if(!done.includes(current))done.push(current);localStorage.setItem('taa-course-'+key,JSON.stringify(done));render()});setupArtbook();render();
+function showStep(){
+ const lesson=course.lessons[current],steps=makeSteps(lesson.body);
+ $('lessonStepTabs').innerHTML=steps.map((_,i)=>'<button type="button" class="'+(i===activeStep?'active':'')+'" data-step="'+i+'"><span>0'+(i+1)+'</span> STEP '+(i+1)+'</button>').join('');
+ $('lessonStepContent').innerHTML=steps[activeStep]||'<p>Take a moment to review the lesson and get ready to create.</p>';
+ $('stepCounter').textContent='STEP '+(activeStep+1)+' OF 3';
+ $('stepNext').textContent=activeStep===2?'Continue to Your Turn ↗':'Next step →';
+}
+function render(){const lesson=course.lessons[current];$('lessonNav').innerHTML=course.lessons.map((l,i)=>'<button type="button" class="'+(i===current?'active ':'')+(done.includes(i)?'done':'')+'" data-index="'+i+'"><span>'+(done.includes(i)?'✓':String(i+1).padStart(2,'0'))+'</span>'+l.title+'</button>').join('');$('lessonNumber').textContent='LESSON '+String(current+1).padStart(2,'0');$('lessonStatus').textContent=done.includes(current)?'COMPLETED ✓':'NOT COMPLETED';$('lessonTitle').textContent=lesson.title;$('lessonBody').innerHTML='<figure class="lesson-visual"><img src="https://raw.githubusercontent.com/alinacazacu0784-dev/The-art-accademy/main/images/lessons/'+({color:['color-wheel.svg','warm-cool.svg','harmony-contrast.svg'],drawing:['simple-shapes.svg','line-contour-gesture.svg','light-shadow.svg'],painting:['painting-materials.svg','brushwork-texture.svg','layers-finishing.svg']}[key][current])+'" alt="Illustration: '+lesson.title+'" loading="lazy"></figure>'+lesson.body;activeStep=0;showStep();$('completeLesson').textContent=done.includes(current)?'Completed ✓':'Mark as complete ↗';$('prevLesson').disabled=current===0;$('nextLesson').disabled=current===2;$('progressLabel').textContent=done.length+' / 3 completed';$('courseProgress').style.width=(done.length/3*100)+'%'}
+$('lessonNav').addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(b){current=Number(b.dataset.index);render()}});$('prevLesson').addEventListener('click',()=>{if(current>0){current--;render()}});$('nextLesson').addEventListener('click',()=>{if(current<2){current++;render()}});$('completeLesson').addEventListener('click',()=>{if(!done.includes(current))done.push(current);localStorage.setItem('taa-course-'+key,JSON.stringify(done));render()});$('lessonStepTabs').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b){activeStep=Number(b.dataset.step);showStep()}});
+$('stepNext').addEventListener('click',()=>{if(activeStep<2){activeStep++;showStep()}else{location.href='your-turn.html?course='+encodeURIComponent(key)+'&lesson='+current}});
+render();
