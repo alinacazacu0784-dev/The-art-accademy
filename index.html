@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="The Art Academy — a creative learning space for drawing, painting and color theory.">
+  <title>The Art Academy — Make room for creativity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement"><span class="spark">✳</span><span data-i18n="announcement">A creative space for curious minds — open to every level.</span><span class="spark">✳</span></div>
+  <header class="header">
+    <a class="logo" href="#home"><span class="logo-mark">A<span>✳</span></span><span>THE ART<br><b>ACADEMY</b></span></a>
+    <nav class="nav" id="nav">
+      <a href="#courses" data-i18n="navCourses">Explore</a>
+      <a href="#path" data-i18n="navPath">Learning paths</a>
+      <a href="#studio" data-i18n="navStudio">Color studio</a>
+      <a href="#about" data-i18n="navAbout">Our approach</a>
+    </nav>
+    <div class="header-right">
+      <label class="language-wrap" aria-label="Select language"><span>◎</span><select id="languageSelect"><option value="en">English</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="ro">Română</option><option value="ru">Русский</option></select></label>
+      <a class="header-button" href="#courses" data-i18n="start">Start learning <span>↗</span></a>
+      <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="kicker"><span class="kicker-line"></span><span data-i18n="heroKicker">THE CREATIVE LEARNING PLATFORM</span></div>
+        <h1 data-i18n="heroTitle">Make room<br>for <em>creativity.</em></h1>
+        <p class="hero-lede" data-i18n="heroText">A place to learn the language of art. Build your skills in drawing, painting and color — with thoughtful lessons and hands-on practice.</p>
+        <div class="hero-actions"><a class="primary-button" href="#courses" data-i18n="explore">Explore the academy <span>↗</span></a><a class="under-link" href="#path" data-i18n="howItWorks">See how it works <span>↓</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>✎</i><i>◒</i><i>✳</i></div><span data-i18n="heroProof">Curiosity is your only prerequisite.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo"></div>
+        <div class="photo-chip chip-top"><span class="chip-dot"></span><span data-i18n="chipTop">LEARN BY MAKING</span></div>
+        <div class="photo-chip chip-bottom"><b>01</b><span data-i18n="chipBottom">OBSERVE · EXPLORE · CREATE</span></div>
+        <div class="hero-orbit"><span>ART IS A WAY OF SEEING</span><b>✳</b></div>
+      </div>
+      <div class="hero-side-note">A PLACE TO BEGIN — AND BEGIN AGAIN.</div>
+    </section>
+
+    <section class="ticker"><div><span>DRAW</span> ✳ <span>PAINT</span> ✳ <span>DISCOVER</span> ✳ <span>EXPERIMENT</span> ✳ <span>DRAW</span> ✳ <span>PAINT</span> ✳ <span>DISCOVER</span> ✳ <span>EXPERIMENT</span> ✳</div></section>
+
+    <section class="courses section" id="courses">
+      <div class="section-top"><div><p class="eyebrow">01 / THE ACADEMY</p><h2 data-i18n="coursesTitle">Find your<br><em>creative direction.</em></h2></div><p class="section-summary" data-i18n="coursesText">Explore the foundations, discover new techniques and build confidence through guided lessons made for real progress.</p></div>
+      <div class="course-grid">
+        <a class="course-card" href="#path"><div class="course-image image-color"><span class="course-number">01</span><div class="color-disc"></div><span class="image-tag">COLOR / THEORY</span></div><div class="course-info"><div><h3 data-i18n="colorTitle">Color theory</h3><p data-i18n="colorText">Understand color, harmony, contrast and mood.</p></div><span class="round-arrow">↗</span></div></a>
+        <a class="course-card" href="#path"><div class="course-image image-drawing"><span class="course-number">02</span><div class="drawing-art"><div></div></div><span class="image-tag">DRAW / FORM</span></div><div class="course-info"><div><h3 data-i18n="drawingTitle">Drawing</h3><p data-i18n="drawingText">Train your eye, understand form and find your line.</p></div><span class="round-arrow">↗</span></div></a>
+        <a class="course-card" href="#path"><div class="course-image image-paint"><span class="course-number">03</span><div class="paint-blob blob-one"></div><div class="paint-blob blob-two"></div><div class="paint-blob blob-three"></div><span class="image-tag">PAINT / MATERIAL</span></div><div class="course-info"><div><h3 data-i18n="paintingTitle">Painting</h3><p data-i18n="paintingText">Explore materials, brushwork and visual expression.</p></div><span class="round-arrow">↗</span></div></a>
+      </div>
+    </section>
+
+    <section class="manifesto" id="about"><div class="manifesto-image"></div><div class="manifesto-copy"><p class="eyebrow">02 / OUR PHILOSOPHY</p><h2 data-i18n="manifestoTitle">You don't need<br>permission to<br><em>make something.</em></h2><p data-i18n="manifestoText">Art is not a talent reserved for a few. It is a practice: noticing, trying, learning and seeing things in a new way. We make the process easier to enter — and exciting to continue.</p><a class="under-link light-link" href="#path" data-i18n="discoverPath">Discover your path ↗</a><div class="manifesto-number">A / A</div></div></section>
+
+    <section class="path section" id="path"><div class="section-top"><div><p class="eyebrow">03 / YOUR LEARNING PATH</p><h2 data-i18n="pathTitle">Small steps.<br><em>Real progress.</em></h2></div><p class="section-summary" data-i18n="pathText">Follow a path that meets you where you are. Start with the basics or deepen the skills you already have.</p></div>
+      <div class="path-list">
+        <article class="path-row"><span class="path-index">01</span><div class="path-icon">◌</div><div class="path-main"><h3 data-i18n="beginnerTitle">The curious beginner</h3><p data-i18n="beginnerText">Learn the essentials: shapes, values, color and materials.</p></div><span class="level-pill" data-i18n="beginnerLevel">START HERE</span><span class="path-arrow">↗</span></article>
+        <article class="path-row"><span class="path-index">02</span><div class="path-icon">✳</div><div class="path-main"><h3 data-i18n="intermediateTitle">The growing artist</h3><p data-i18n="intermediateText">Practice composition, perspective, light and color relationships.</p></div><span class="level-pill" data-i18n="intermediateLevel">BUILD SKILLS</span><span class="path-arrow">↗</span></article>
+        <article class="path-row"><span class="path-index">03</span><div class="path-icon">✧</div><div class="path-main"><h3 data-i18n="advancedTitle">The curious explorer</h3><p data-i18n="advancedText">Refine your technique, experiment and develop a personal visual voice.</p></div><span class="level-pill" data-i18n="advancedLevel">GO FURTHER</span><span class="path-arrow">↗</span></article>
+      </div>
+    </section>
+
+    <section class="studio" id="studio"><div class="studio-heading"><div><p class="eyebrow">04 / INTERACTIVE COLOR STUDIO</p><h2 data-i18n="studioTitle">A little color<br><em>goes a long way.</em></h2></div><p data-i18n="studioText">Choose a starting color and explore combinations. Your next palette might be one click away.</p></div>
+      <div class="studio-app"><div class="studio-controls"><label for="baseColor" data-i18n="chooseColor">CHOOSE A COLOR</label><div class="color-picker"><input id="baseColor" type="color" value="#ef765d"><span id="hexValue">#EF765D</span></div><label for="harmony" data-i18n="chooseHarmony">COLOR HARMONY</label><select id="harmony"><option value="complementary" data-i18n="complementary">Complementary</option><option value="analogous" data-i18n="analogous">Analogous</option><option value="triadic" data-i18n="triadic">Triadic</option><option value="mono" data-i18n="mono">Monochromatic</option></select><button class="primary-button" id="generate" data-i18n="generate">Generate palette ↗</button></div><div class="studio-result"><div class="swatches" id="swatches"></div><div class="palette-bottom"><span id="paletteTitle">YOUR PALETTE / NO. 001</span><button id="copy" data-i18n="copy">COPY HEX CODES ⧉</button></div><p id="copyMessage" aria-live="polite"></p></div></div>
+    </section>
+
+    <section class="steps-section section"><div class="steps-heading"><p class="eyebrow">05 / FROM IDEA TO ARTWORK</p><h2 data-i18n="stepsTitle">Learn it. Try it.<br><em>Make it yours.</em></h2></div><div class="steps-grid"><article><span>01 — LEARN</span><div class="step-symbol">↗</div><h3 data-i18n="learnStepTitle">Understand the why</h3><p data-i18n="learnStepText">Clear explanations make creative ideas easier to understand.</p></article><article><span>02 — PRACTICE</span><div class="step-symbol">✎</div><h3 data-i18n="practiceStepTitle">Follow the process</h3><p data-i18n="practiceStepText">Step-by-step guides help you turn knowledge into action.</p></article><article><span>03 — CREATE</span><div class="step-symbol">✳</div><h3 data-i18n="createStepTitle">Make it your own</h3><p data-i18n="createStepText">Experiment, make choices and build your own creative voice.</p></article></div></section>
+  </main>
+
+  <footer class="footer"><div class="footer-main"><a class="logo footer-logo" href="#home"><span class="logo-mark">A<span>✳</span></span><span>THE ART<br><b>ACADEMY</b></span></a><p data-i18n="footerLine">Learn to see. Find your way to create.</p><a class="footer-top" href="#home" data-i18n="backTop">Back to top ↑</a></div><div class="footer-bottom"><span>© 2026 THE ART ACADEMY</span><span>MADE FOR THE LOVE OF ART ✳</span><span>LEARN / EXPLORE / CREATE</span></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
