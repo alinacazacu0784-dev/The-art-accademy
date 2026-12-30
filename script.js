@@ -17,3 +17,58 @@ function toHsl(hex){let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3
 function toHex(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;let c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;if(h<60)[r,g,b]=[c,x,0];else if(h<120)[r,g,b]=[x,c,0];else if(h<180)[r,g,b]=[0,c,x];else if(h<240)[r,g,b]=[0,x,c];else if(h<300)[r,g,b]=[x,0,c];else[r,g,b]=[c,0,x];return"#"+[r,g,b].map(v=>Math.round((v+m)*255).toString(16).padStart(2,"0")).join("").toUpperCase()}
 function buildPalette(){const[h,s,l]=toHsl(colorInput.value);let hues=[];if(harmony.value==="analogous")hues=[h-40,h-20,h,h+20,h+40];else if(harmony.value==="triadic")hues=[h,h+120,h+240,h+120,h+240];else if(harmony.value==="mono")palette=[toHex(h,s,Math.max(18,l-28)),toHex(h,s,Math.max(28,l-14)),colorInput.value.toUpperCase(),toHex(h,Math.min(100,s+8),Math.min(85,l+15)),toHex(h,Math.max(20,s-20),Math.min(94,l+29))];else hues=[h,h+180,h+12,h+192,h+30];if(harmony.value!=="mono")palette=hues.map((v,i)=>toHex(v,Math.min(90,s+(i%2)*8),Math.max(25,Math.min(78,l+(i-2)*7))));swatches.innerHTML="";palette.forEach(c=>{const d=document.createElement("div");d.className="swatch";d.style.background=c;d.textContent=c;swatches.appendChild(d)});document.getElementById("paletteTitle").textContent=harmony.options[harmony.selectedIndex].text.toUpperCase()+" / COLOR STUDY"}
 colorInput.addEventListener("input",()=>{hexValue.textContent=colorInput.value.toUpperCase();buildPalette()});harmony.addEventListener("change",buildPalette);document.getElementById("generate").addEventListener("click",buildPalette);document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(palette.join(", "));document.getElementById("copyMessage").textContent=(translations[languageSelect.value]||translations.en).copied}catch(e){document.getElementById("copyMessage").textContent=palette.join(", ")}});buildPalette();
+
+
+/* STUDENT SPACE — browser-local learning demo */
+(()=>{
+const courses={
+color:{title:"Color theory",lessons:[
+["The color wheel","The color wheel is a map of relationships between hues. In traditional art education, the primary paint colors are often taught as red, yellow and blue. Mixing neighboring colors creates secondary and intermediate colors.","Try it: choose three colors you can find in your surroundings and arrange them in a triangle."],
+["Warm and cool colors","Colors can feel warm or cool depending on their hue and context. Reds, oranges and yellows are often described as warm; blues and many blue-greens as cool. These are useful visual tendencies, not strict rules.","Try it: make two small color studies of the same subject, one using mostly warm colors and one using mostly cool colors."],
+["Harmony and contrast","A palette can feel calm when its colors are close on the color wheel, or energetic when it uses stronger contrasts. Value, saturation and proportion also affect the result.","Try it: create a five-color palette and choose one color to be the accent."]
+]},
+drawing:{title:"Drawing essentials",lessons:[
+["Start with simple shapes","Complex subjects can be observed as combinations of simple forms such as spheres, boxes, cylinders and cones. Begin by noticing the big shapes before adding details.","Try it: sketch three everyday objects using only basic geometric forms."],
+["Line, contour and gesture","A contour describes an edge. Gesture captures the movement and overall direction of a pose or object. Lines can be light, bold, continuous or broken.","Try it: draw one object three times, changing the weight and rhythm of your lines."],
+["Light and shadow","Light reveals form. Notice the highlight, midtone, core shadow and cast shadow. Their edges can be soft or sharp depending on the light source and surface.","Try it: draw a simple object using only three values: light, middle and dark."]
+]},
+painting:{title:"Painting basics",lessons:[
+["Meet your materials","Paints, brushes and supports behave differently. Start with a small selection and learn how much water or medium each material needs before combining many tools.","Try it: make a page of marks with one brush, changing pressure and direction."],
+["Brushwork and texture","Brush marks can describe movement, surface and mood. Short marks can build texture; longer marks can guide the eye across a composition.","Try it: paint a small study using only five deliberate brushstrokes."],
+["Layers and finishing","Many painting processes build from broad shapes toward smaller accents. Let layers dry when the medium requires it, and step back often to review balance.","Try it: create a small abstract study with a background, middle layer and a few final accents."]
+]}
+};
+let state={name:"",done:{},art:[]};
+try{const saved=JSON.parse(localStorage.getItem("taa-student-space")||"{}");state={...state,...saved,done:saved.done||{},art:saved.art||[]}}catch(e){}
+const save=()=>{try{localStorage.setItem("taa-student-space",JSON.stringify(state))}catch(e){alert("This browser storage is full. Try removing a few gallery images.")}};
+const $=id=>document.getElementById(id);
+const completed=()=>Object.values(state.done).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0);
+function render(){
+$("studentName").value=state.name||"";$("studentGreeting").textContent=state.name?", "+state.name+".":".";
+$("completedCount").textContent=completed();$("courseCount").textContent=Object.keys(state.done).filter(k=>state.done[k]?.length).length;
+const finished=Object.keys(courses).filter(k=>(state.done[k]||[]).length===3);$("badgeCount").textContent=finished.length;
+Object.keys(courses).forEach(k=>{const n=(state.done[k]||[]).length;$("progress-"+k).style.width=(n/3*100)+"%";$("label-"+k).textContent=n+" of 3 lessons"});
+$("certificateList").innerHTML=finished.length?finished.map(k=>'<div class="certificate-item"><span>✧ '+courses[k].title+'</span><button data-certificate="'+k+'">View certificate ↗</button></div>').join(""):"<span>Certificates will appear here as you complete courses.</span>";
+renderGallery();
+}
+let currentCourse="color",currentLesson=0;
+function openCourse(key,index=0){currentCourse=key;currentLesson=index;const c=courses[key];$("lessonModal").classList.add("open");$("lessonModal").setAttribute("aria-hidden","false");renderLesson();document.body.style.overflow="hidden"}
+function renderLesson(){const c=courses[currentCourse],l=c.lessons[currentLesson],done=(state.done[currentCourse]||[]).includes(currentLesson);$("lessonKicker").textContent="THE ART ACADEMY / LESSON "+String(currentLesson+1).padStart(2,"0");$("lessonTitle").textContent=l[0];$("lessonCopy").textContent=l[1];$("lessonTip").textContent=l[2];$("lessonProgress").style.width=((currentLesson+1)/3*100)+"%";$("completeLesson").textContent=done?"Completed ✓":"Mark as complete ↗";$("previousLesson").disabled=currentLesson===0;$("nextLesson").disabled=currentLesson===2;$("nextLesson").style.opacity=currentLesson===2?".35":"1"}
+function closeCourse(){$("lessonModal").classList.remove("open");$("lessonModal").setAttribute("aria-hidden","true");document.body.style.overflow="";render()}
+document.querySelectorAll("[data-open-course]").forEach(b=>b.addEventListener("click",()=>openCourse(b.dataset.openCourse)));
+$("closeLesson").addEventListener("click",closeCourse);
+$("lessonModal").addEventListener("click",e=>{if(e.target===$("lessonModal"))closeCourse()});
+$("previousLesson").addEventListener("click",()=>{if(currentLesson>0){currentLesson--;renderLesson()}});
+$("nextLesson").addEventListener("click",()=>{if(currentLesson<2){currentLesson++;renderLesson()}});
+$("completeLesson").addEventListener("click",()=>{state.done[currentCourse]=state.done[currentCourse]||[];if(!state.done[currentCourse].includes(currentLesson))state.done[currentCourse].push(currentLesson);save();renderLesson();render()});
+$("studentName").addEventListener("input",e=>{state.name=e.target.value.trim();save();$("studentGreeting").textContent=state.name?", "+state.name+".":"."});
+const quiz=[["Which three colors are traditionally called primary colors in basic paint mixing?",["Green, orange and purple","Red, yellow and blue","Pink, teal and brown"],1,"In the traditional RYB model, red, yellow and blue are taught as primary paint colors."],["Which tool helps artists understand relationships between hues?",["A color wheel","A ruler","A compass"],0,"A color wheel organizes hues and makes color relationships easier to study."],["What does a contour line describe?",["The weight of paper","The edge or outline of a form","The temperature of a room"],1,"A contour line follows the visible edge or outline of a subject."]];
+let qi=0;function showQuiz(){const q=quiz[qi];$("quizQuestion").textContent=q[0];$("quizOptions").innerHTML=q[1].map((v,i)=>'<button data-quiz="'+i+'">'+v+'</button>').join("");$("quizFeedback").textContent="Choose an answer to check your knowledge."}
+$("quizOptions").addEventListener("click",e=>{const b=e.target.closest("[data-quiz]");if(!b)return;const q=quiz[qi],chosen=Number(b.dataset.quiz);$("quizOptions").querySelectorAll("button").forEach((x,i)=>{x.disabled=true;if(i===q[2])x.classList.add("correct-choice");else if(i===chosen)x.classList.add("wrong-choice")});$("quizFeedback").textContent=chosen===q[2]?"Correct! "+q[3]:"Not quite. "+q[3]});
+$("nextQuiz").addEventListener("click",()=>{qi=(qi+1)%quiz.length;showQuiz()});
+$("artUpload").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith("image/"))return alert("Please choose an image file.");if(file.size>900000)return alert("Please choose an image smaller than 900 KB for this browser gallery.");const reader=new FileReader();reader.onload=()=>{state.art.unshift({id:Date.now(),src:reader.result});save();renderGallery()};reader.readAsDataURL(file);e.target.value=""});
+function renderGallery(){$("artGallery").innerHTML=state.art.length?state.art.map(a=>'<div class="art-tile"><img src="'+a.src+'" alt="Artwork added to your personal gallery"><button data-remove-art="'+a.id+'" aria-label="Remove artwork">×</button></div>').join(""):'<div class="gallery-empty"><span>◌</span><p>Your gallery is waiting for its first artwork.</p></div>'}
+$("artGallery").addEventListener("click",e=>{const b=e.target.closest("[data-remove-art]");if(!b)return;state.art=state.art.filter(a=>String(a.id)!==b.dataset.removeArt);save();renderGallery()});
+$("certificateList").addEventListener("click",e=>{const b=e.target.closest("[data-certificate]");if(!b)return;const k=b.dataset.certificate,c=courses[k],w=window.open("","_blank");if(!w)return;w.document.write('<!doctype html><html><head><title>Certificate — The Art Academy</title><style>body{font-family:Georgia,serif;background:#f6f5f1;color:#171916;display:grid;place-items:center;min-height:95vh;text-align:center}.paper{border:8px double #b8bd9b;padding:55px;max-width:700px}.small{font:11px Arial;letter-spacing:3px}.name{font-size:42px;font-style:italic}.course{font-size:28px;color:#df795f}button{padding:12px 20px;margin-top:25px}</style></head><body><div class="paper"><p class="small">THE ART ACADEMY</p><h1>Certificate of Completion</h1><p>This certificate is presented to</p><div class="name">'+(state.name||"Creative Learner").replace(/[&<>"]/g,"")+'</div><p>for completing the course</p><div class="course">'+c.title+'</div><p class="small">LEARN · EXPLORE · CREATE</p><button onclick="window.print()">Print certificate</button></div></body></html>');w.document.close()});
+render();showQuiz();
+})();
