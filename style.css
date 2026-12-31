@@ -56,3 +56,6 @@
 .artbook-work-page h4{font:500 clamp(20px,3vw,30px)/1.1 var(--serif);margin:4px 0 0;overflow-wrap:anywhere}
 .artbook-work-page p{font-size:10px;margin:0;color:#6b6f64}
 @media(max-width:650px){.artbook-work-image{height:125px}.artbook-work-page{gap:8px}.artbook-work-page h4{font-size:20px}}
+
+/* COLORED PENCILS COURSE CARD */
+.art-pencils{background:#e8e7df}.mini-pencils{font:110px var(--serif);color:#78916e;transform:rotate(-25deg);text-shadow:18px 4px 0 #e77b5d,-17px 9px 0 #d9b75d}
