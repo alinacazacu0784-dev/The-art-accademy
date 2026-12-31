@@ -139,5 +139,24 @@ $("museumSubmitForm").addEventListener("submit",async e=>{
 });
 loadMuseum();
 
+/* VIRTUAL MUSEUM ROOM WALKTHROUGH */
+const museumRooms=[
+ {number:"ROOM 01",name:"The first impressions",description:"A gentle introduction to color, shape and the joy of looking closely.",arts:["tour-art-one","tour-art-two","tour-art-three"]},
+ {number:"ROOM 02",name:"Color and atmosphere",description:"A room for expressive palettes, quiet tones and unexpected combinations.",arts:["tour-art-three","tour-art-one","tour-art-two"]},
+ {number:"ROOM 03",name:"Forms and imagination",description:"Explore different ways artists turn ideas, materials and observations into art.",arts:["tour-art-two","tour-art-three","tour-art-one"]}
+];
+let museumRoomIndex=0;
+function renderMuseumRoom(){
+ const room=museumRooms[museumRoomIndex];
+ $("tourRoomNumber").textContent=room.number;
+ $("tourRoomName").textContent=room.name;
+ $("tourRoomCounter").textContent=String(museumRoomIndex+1).padStart(2,"0")+" / 03";
+ $("tourRoomDescription").textContent=room.description;
+ document.querySelectorAll(".tour-art").forEach((el,i)=>{el.className="tour-art "+room.arts[i]});
+}
+$("tourPrev").addEventListener("click",()=>{museumRoomIndex=(museumRoomIndex+museumRooms.length-1)%museumRooms.length;renderMuseumRoom()});
+$("tourNext").addEventListener("click",()=>{museumRoomIndex=(museumRoomIndex+1)%museumRooms.length;renderMuseumRoom()});
+renderMuseumRoom();
+
 render();showQuiz();
 })();
