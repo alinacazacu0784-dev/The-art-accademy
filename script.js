@@ -113,5 +113,31 @@ $("artbookPrev").addEventListener("click",()=>{artbookState.page=Math.max(0,artb
 $("artbookNext").addEventListener("click",()=>{artbookState.page=Math.min(artbookState.spreads+1,artbookState.page+1);renderArtbook()});
 renderArtbook();loadArtbook();
 
+
+/* VIRTUAL MUSEUM — moderated community submissions */
+const museumDb=window.supabase.createClient("https://wdvhnfzwzehrynrivybo.supabase.co","sb_publishable_BbxXfNSX8VNNtXLXDixSrg_jZwnckaD");
+async function loadMuseum(){
+ const gallery=$("museumGallery");
+ const {data,error}=await museumDb.from("museum_submissions").select("id,title,creator_name,category,description,public_image_path,created_at").eq("status","approved").not("public_image_path","is",null).order("created_at",{ascending:false});
+ if(error){gallery.innerHTML='<p class="museum-empty">The exhibition is temporarily unavailable. Please try again later.</p>';return}
+ if(!data?.length){gallery.innerHTML='<p class="museum-empty">The museum is preparing its first exhibition. Check back soon.</p>';return}
+ gallery.innerHTML=data.map(a=>{const url=museumDb.storage.from("museum-public").getPublicUrl(a.public_image_path).data.publicUrl;return '<article class="museum-item"><img loading="lazy" src="'+artEsc(url)+'" alt="'+artEsc(a.title)+'"><h4>'+artEsc(a.title)+'</h4><p>By '+artEsc(a.creator_name)+' · '+artEsc(a.category)+'</p>'+(a.description?'<p>'+artEsc(a.description)+'</p>':'')+'</article>'}).join("");
+}
+$("museumSubmitForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const file=$("museumImage").files[0],title=$("museumTitle").value.trim(),creator=$("museumCreator").value.trim(),category=$("museumCategory").value,description=$("museumDescription").value.trim();
+ if(!file||!title||!creator||!category||!$("museumConsent").checked){$("museumSubmitStatus").textContent="Please complete the required fields and confirm the permission.";return}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>8*1024*1024){$("museumSubmitStatus").textContent="Choose a JPG, PNG or WebP image up to 8 MB.";return}
+ const button=$("museumSubmitButton");button.disabled=true;$("museumSubmitStatus").textContent="Sending your work for review…";
+ const id=crypto.randomUUID(),ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp"})[file.type],path="incoming/"+id+"."+ext;
+ const {error:uploadError}=await museumDb.storage.from("museum-pending").upload(path,file,{contentType:file.type,upsert:false});
+ if(uploadError){$("museumSubmitStatus").textContent="Upload failed. Please try again.";button.disabled=false;return}
+ const {error}=await museumDb.from("museum_submissions").insert({title,creator_name:creator,category,description,image_path:path,consent:true,status:"pending"});
+ if(error){await museumDb.storage.from("museum-pending").remove([path]);$("museumSubmitStatus").textContent="We could not submit this work. Please try again.";button.disabled=false;return}
+ $("museumSubmitStatus").textContent="Thank you! Your artwork is now waiting for review. It will only appear in the museum if approved.";
+ e.target.reset();button.disabled=false;
+});
+loadMuseum();
+
 render();showQuiz();
 })();
