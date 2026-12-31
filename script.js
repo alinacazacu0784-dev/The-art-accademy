@@ -111,7 +111,106 @@ async function loadArtbook(){
 $("artbookOpen").addEventListener("click",()=>{artbookState.page=1;renderArtbook()});
 $("artbookPrev").addEventListener("click",()=>{artbookState.page=Math.max(0,artbookState.page-1);renderArtbook()});
 $("artbookNext").addEventListener("click",()=>{artbookState.page=Math.min(artbookState.spreads+1,artbookState.page+1);renderArtbook()});
+
 renderArtbook();loadArtbook();
+
+/* STUDENT ARTWORK SUBMISSIONS + ADMIN REVIEW */
+const studentArtworkForm=$("studentArtworkForm");
+studentArtworkForm.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const file=$("studentArtworkImage").files[0];
+ const title=$("studentArtworkTitle").value.trim();
+ const artist=$("studentArtworkArtist").value.trim();
+ const category=$("studentArtworkCategory").value;
+ const description=$("studentArtworkDescription").value.trim();
+ const status=$("studentArtworkStatus"),button=$("studentArtworkSubmit");
+ if(!file||!title||!artist||!category||!$("studentArtworkConsent").checked){status.textContent="Complete the required fields and confirm the sharing permission.";return}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){status.textContent="Choose a JPG, PNG or WebP image up to 5 MB.";return}
+ button.disabled=true;status.textContent="Uploading your work securely…";
+ const id=crypto.randomUUID(),ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp"})[file.type];
+ const path="incoming/"+id+"."+ext;
+ const {error:uploadError}=await artbookDb.storage.from("student-artworks-pending").upload(path,file,{contentType:file.type,upsert:false});
+ if(uploadError){status.textContent="We could not upload this image. Please try again.";button.disabled=false;return}
+ const {error}=await artbookDb.from("student_artworks").insert({
+  title,artist_name:artist,category,image_path:path,status:"pending",reviewed_at:null,public_image_path:null,consent:true
+ });
+ if(error){
+  await artbookDb.storage.from("student-artworks-pending").remove([path]);
+  status.textContent="Your artwork could not be submitted. Please try again.";
+  button.disabled=false;return;
+ }
+ studentArtworkForm.reset();
+ status.textContent="Submission received. It is private and will appear in Students’ Works only if approved.";
+ button.disabled=false;
+});
+
+const adminLoginForm=$("artworkAdminLogin");
+const adminWorkspace=$("artworkAdminWorkspace");
+const pendingList=$("artworkPendingList");
+async function renderPendingArtworks(){
+ pendingList.innerHTML='<p class="museum-empty">Loading submissions…</p>';
+ const {data,error}=await artbookDb.from("student_artworks")
+  .select("id,title,artist_name,category,image_path,created_at")
+  .eq("status","pending").order("created_at",{ascending:true});
+ if(error){pendingList.innerHTML='<p class="museum-empty">Could not load submissions. Check administrator permissions and try again.</p>';return}
+ if(!data?.length){pendingList.innerHTML='<p class="museum-empty">There are no artworks waiting for review.</p>';return}
+ const cards=await Promise.all(data.map(async work=>{
+  const {data:signed,error:signedError}=await artbookDb.storage.from("student-artworks-pending").createSignedUrl(work.image_path,300);
+  const image=signedError?"":signed.signedUrl;
+  return '<article class="artwork-pending-card" data-artwork-id="'+artEsc(work.id)+'"><div class="artwork-pending-preview">'+(image?'<img src="'+artEsc(image)+'" alt="Preview of '+artEsc(work.title)+'">':'<span>Preview unavailable</span>')+'</div><div class="artwork-pending-copy"><p class="eyebrow">'+artEsc(work.category)+'</p><h4>'+artEsc(work.title)+'</h4><p>By '+artEsc(work.artist_name)+'</p><div class="artwork-review-actions"><button type="button" class="primary-button artwork-approve" data-id="'+artEsc(work.id)+'">Approve & publish</button><button type="button" class="artwork-reject" data-id="'+artEsc(work.id)+'">Decline</button></div></div></article>';
+ }));
+ pendingList.innerHTML=cards.join("");
+ pendingList.querySelectorAll(".artwork-approve").forEach(button=>button.addEventListener("click",()=>reviewStudentArtwork(button.dataset.id,"approved",button)));
+ pendingList.querySelectorAll(".artwork-reject").forEach(button=>button.addEventListener("click",()=>reviewStudentArtwork(button.dataset.id,"rejected",button)));
+}
+async function reviewStudentArtwork(id,decision,button){
+ if(!confirm(decision==="approved"?"Publish this artwork in Students’ Works?":"Decline this submission?"))return;
+ button.disabled=true;
+ const {data:work,error:readError}=await artbookDb.from("student_artworks").select("id,image_path").eq("id",id).eq("status","pending").single();
+ if(readError||!work){alert("This submission is no longer available.");await renderPendingArtworks();return}
+ let publicPath=null;
+ if(decision==="approved"){
+  const ext=work.image_path.split(".").pop();
+  publicPath="approved/"+id+"."+ext;
+  const {error:copyError}=await artbookDb.storage.from("student-artworks-pending").copy(work.image_path,publicPath,{destinationBucket:"student-artworks-public"});
+  if(copyError){alert("The image could not be published. The submission is still pending.");button.disabled=false;return}
+ }
+ const update={status:decision,reviewed_at:new Date().toISOString()};
+ if(decision==="approved")update.public_image_path=publicPath;
+ const {error:updateError}=await artbookDb.from("student_artworks").update(update).eq("id",id);
+ if(updateError){
+  if(publicPath)await artbookDb.storage.from("student-artworks-public").remove([publicPath]);
+  alert("The review could not be saved. The submission remains pending.");
+  button.disabled=false;return;
+ }
+ await artbookDb.storage.from("student-artworks-pending").remove([work.image_path]);
+ await loadArtbook();
+ await renderPendingArtworks();
+}
+adminLoginForm.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=$("artworkAdminLoginButton"),status=$("artworkAdminLoginStatus");
+ button.disabled=true;status.textContent="Checking administrator access…";
+ const {data,error}=await artbookDb.auth.signInWithPassword({email:$("artworkAdminEmail").value.trim(),password:$("artworkAdminPassword").value});
+ if(error){status.textContent="Sign-in failed. Check your administrator email and password.";button.disabled=false;return}
+ const {data:admin,error:adminError}=await artbookDb.from("artwork_admins").select("user_id").eq("user_id",data.user.id).maybeSingle();
+ if(adminError||!admin){
+  await artbookDb.auth.signOut();
+  status.textContent="This account does not have artwork administrator permissions.";
+  button.disabled=false;return;
+ }
+ adminLoginForm.hidden=true;
+ adminWorkspace.hidden=false;
+ $("artworkAdminIdentity").textContent="Signed in as academy administrator";
+ await renderPendingArtworks();
+ button.disabled=false;
+});
+$("artworkAdminLogout").addEventListener("click",async()=>{
+ await artbookDb.auth.signOut();
+ adminWorkspace.hidden=true;adminLoginForm.hidden=false;adminLoginForm.reset();
+ $("artworkAdminLoginStatus").textContent="You have signed out.";
+});
+
 
 
 /* VIRTUAL MUSEUM — moderated community submissions */
