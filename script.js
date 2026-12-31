@@ -71,20 +71,47 @@ function renderGallery(){$("artGallery").innerHTML=state.art.length?state.art.ma
 $("artGallery").addEventListener("click",e=>{const b=e.target.closest("[data-remove-art]");if(!b)return;state.art=state.art.filter(a=>String(a.id)!==b.dataset.removeArt);save();renderGallery()});
 $("certificateList").addEventListener("click",e=>{const b=e.target.closest("[data-certificate]");if(!b)return;const k=b.dataset.certificate,c=courses[k],w=window.open("","_blank");if(!w)return;w.document.write('<!doctype html><html><head><title>Certificate — The Art Academy</title><style>body{font-family:Georgia,serif;background:#f6f5f1;color:#171916;display:grid;place-items:center;min-height:95vh;text-align:center}.paper{border:8px double #b8bd9b;padding:55px;max-width:700px}.small{font:11px Arial;letter-spacing:3px}.name{font-size:42px;font-style:italic}.course{font-size:28px;color:#df795f}button{padding:12px 20px;margin-top:25px}</style></head><body><div class="paper"><p class="small">THE ART ACADEMY</p><h1>Certificate of Completion</h1><p>This certificate is presented to</p><div class="name">'+(state.name||"Creative Learner").replace(/[&<>"]/g,"")+'</div><p>for completing the course</p><div class="course">'+c.title+'</div><p class="small">LEARN · EXPLORE · CREATE</p><button onclick="window.print()">Print certificate</button></div></body></html>');w.document.close()});
 
-const artbookState={pages:0};
-function renderArtbook(){
-  $("artbookCover").hidden=artbookState.pages!==0;
-  $("artbookSpread").hidden=artbookState.pages!==1;
-  $("artbookBack").hidden=artbookState.pages!==2;
-  $("artbookPrev").disabled=artbookState.pages===0;
-  $("artbookNext").disabled=artbookState.pages===2;
-  $("artbookPageLabel").textContent=["COVER · VOLUME 01","PAGES 01–02","END OF VOLUME 01"][artbookState.pages];
-  $("artbookNext").textContent=artbookState.pages===0?"OPEN BOOK ↗":artbookState.pages===1?"NEXT PAGE ↗":"END OF BOOK";
+
+const artbookDb=window.supabase.createClient("https://wdvhnfzwzehrynrivybo.supabase.co","sb_publishable_BbxXfNSX8VNNtXLXDixSrg_jZwnckaD");
+const artbookState={page:0,works:[],spreads:1};
+const artEsc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function artworkPage(a,index){
+ const url=artbookDb.storage.from("student-artworks-public").getPublicUrl(a.public_image_path).data.publicUrl;
+ return '<article class="artbook-page artbook-work-page"><span class="artbook-page-number">'+String(index+3).padStart(2,"0")+'</span><img class="artbook-work-image" src="'+artEsc(url)+'" alt="Artwork titled '+artEsc(a.title)+'"><h4>'+artEsc(a.title)+'</h4><p>Created by '+artEsc(a.artist_name)+'</p><span class="artbook-page-footer">STUDENTS’ WORKS · THE ART ACADEMY</span></article>';
 }
-$("artbookOpen").addEventListener("click",()=>{artbookState.pages=1;renderArtbook()});
-$("artbookPrev").addEventListener("click",()=>{artbookState.pages=Math.max(0,artbookState.pages-1);renderArtbook()});
-$("artbookNext").addEventListener("click",()=>{artbookState.pages=Math.min(2,artbookState.pages+1);renderArtbook()});
-renderArtbook();
+function renderArtbook(){
+ const total=artbookState.spreads;
+ const backPage=total+1;
+ $("artbookCover").hidden=artbookState.page!==0;
+ $("artbookSpread").hidden=artbookState.page===0||artbookState.page===backPage;
+ $("artbookBack").hidden=artbookState.page!==backPage;
+ $("artbookPrev").disabled=artbookState.page===0;
+ $("artbookNext").disabled=artbookState.page===backPage;
+ $("artbookPageLabel").textContent=artbookState.page===0?"COVER · VOLUME 01":artbookState.page===backPage?"END OF VOLUME 01":"PAGES "+String((artbookState.page-1)*2+1).padStart(2,"0")+"–"+String((artbookState.page-1)*2+2).padStart(2,"0");
+ $("artbookNext").textContent=artbookState.page===0?"OPEN BOOK ↗":artbookState.page===backPage?"END OF BOOK":artbookState.page===total?"CLOSE BOOK ↗":"NEXT PAGES ↗";
+ if(artbookState.page>0&&artbookState.page<backPage){
+  const first=(artbookState.page-1)*2;
+  const pair=artbookState.works.slice(first,first+2);
+  if(!artbookState.works.length){
+   $("artbookSpread").innerHTML='<article class="artbook-page artbook-page-left"><span class="artbook-page-number">01</span><span class="artbook-page-kicker">A NOTE FROM THE ACADEMY</span><h4>Every artist<br>has a story.</h4><p>This book celebrates the ideas, experiments and finished works created by our learning community.</p><p>Different styles. Different ways of seeing. One shared love of making.</p><span class="artbook-page-footer">THE ART ACADEMY · VOLUME 01</span></article><article class="artbook-page artbook-page-right"><span class="artbook-page-number">02</span><div class="artbook-empty-mark">✳</div><h4>The first works<br>are being curated.</h4><p>Approved student artworks will appear here. Visit again as the collection grows.</p><span class="artbook-page-footer">A SPACE FOR EVERY KIND OF ART</span></article>';
+  }else{
+   $("artbookSpread").innerHTML=pair.map((a,i)=>artworkPage(a,first+i)).join("");
+   if(pair.length===1)$("artbookSpread").insertAdjacentHTML("beforeend",'<article class="artbook-page artbook-page-right"><span class="artbook-page-number">'+String(first+4).padStart(2,"0")+'</span><div class="artbook-empty-mark">✳</div><h4>More stories<br>are on the way.</h4><p>New works will be added as they are approved.</p><span class="artbook-page-footer">THE ART ACADEMY · VOLUME 01</span></article>');
+  }
+ }
+}
+async function loadArtbook(){
+ const {data,error}=await artbookDb.from("student_artworks").select("id,title,artist_name,category,public_image_path,created_at").eq("status","approved").not("public_image_path","is",null).order("created_at",{ascending:true});
+ if(error){$("artbookSpread").innerHTML='<article class="artbook-page artbook-page-left"><h4>The collection is taking a moment.</h4><p>Please refresh the page to try again.</p></article>';return}
+ artbookState.works=data||[];
+ artbookState.spreads=Math.max(1,Math.ceil(artbookState.works.length/2));
+ if(artbookState.page>artbookState.spreads+1)artbookState.page=artbookState.spreads+1;
+ renderArtbook();
+}
+$("artbookOpen").addEventListener("click",()=>{artbookState.page=1;renderArtbook()});
+$("artbookPrev").addEventListener("click",()=>{artbookState.page=Math.max(0,artbookState.page-1);renderArtbook()});
+$("artbookNext").addEventListener("click",()=>{artbookState.page=Math.min(artbookState.spreads+1,artbookState.page+1);renderArtbook()});
+renderArtbook();loadArtbook();
 
 render();showQuiz();
 })();
