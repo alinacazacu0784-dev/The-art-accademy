@@ -13,3 +13,39 @@
 
 /* Expanded step-by-step lesson pages */
 .lesson-dialog{width:min(820px,100%);padding:48px 54px}.lesson-dialog .lesson-copy{font-size:14px;line-height:1.85;color:#555a51}.lesson-copy h3{font:600 23px var(--serif);color:var(--ink);margin:28px 0 10px}.lesson-copy p{margin:0 0 16px}.lesson-copy ul,.lesson-copy ol{padding-left:22px;margin:10px 0 22px}.lesson-copy li{padding-left:7px;margin:0 0 12px}.lesson-copy li::marker{color:var(--orange);font-weight:700}.lesson-copy b{color:var(--ink)}.lesson-tip{font-size:12px;line-height:1.8;padding:18px 20px}.lesson-actions{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}@media(max-width:600px){.lesson-dialog{padding:38px 22px}.lesson-copy{font-size:12px!important}.lesson-copy h3{font-size:21px}}
+
+/* STUDENTS' WORKS — DIGITAL ARTBOOK */
+.artbook-section{margin-top:42px;padding:30px;background:#e6e8df;border:1px solid #d7d9cf}
+.artbook-intro{max-width:560px;font-size:11px;line-height:1.9;color:#6d7268;margin:-8px 0 26px}
+.artbook-stage{min-height:390px;display:grid;place-items:center;padding:30px 16px;background:#d8dcd1;perspective:1200px}
+.artbook-cover{width:min(100%,560px);min-height:330px;padding:12px;background:#243c34;box-shadow:0 18px 35px #17231d30;transform:rotate(-1deg);color:#f5f2e9}
+.artbook-cover-inner{min-height:306px;border:1px solid #aeb9a3;padding:28px 34px;display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden}
+.artbook-small,.artbook-volume{font-size:8px;letter-spacing:2px;line-height:1.8;color:#d4d9c9;font-weight:700}
+.artbook-cover-mark{position:absolute;right:35px;top:35px;color:#d8f36a;font-size:42px}
+.artbook-cover h4{font:500 clamp(43px,7vw,68px)/.95 var(--serif);letter-spacing:-2px;margin:40px 0 22px}
+.artbook-cover h4 em{color:#d8f36a}
+.artbook-volume{margin-top:auto}
+.artbook-open{position:absolute;right:28px;bottom:25px;border:1px solid #84917e;background:transparent;color:#fff;padding:11px 14px;font:700 8px var(--sans);letter-spacing:1px;cursor:pointer}
+.artbook-open span{color:#d8f36a;margin-left:10px}
+.artbook-spread{width:min(100%,760px);min-height:350px;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 18px 35px #17231d24;animation:artbookIn .35s ease both}
+.artbook-page{position:relative;min-height:350px;background:#f8f6ee;padding:34px 30px 42px;color:#252923;overflow:hidden}
+.artbook-page-left{border-right:1px solid #d8d6ca;background:linear-gradient(90deg,#f8f6ee 96%,#e6e2d7)}
+.artbook-page-right{background:linear-gradient(90deg,#e7e3d8,#f8f6ee 5%)}
+.artbook-page-number{position:absolute;top:18px;right:22px;font:italic 12px var(--serif);color:#9a9d8e}
+.artbook-page-kicker{display:block;margin-top:20px;font-size:7px;letter-spacing:1.5px;color:#8b8e80;font-weight:800}
+.artbook-page h4{font:500 clamp(28px,4vw,40px)/1.08 var(--serif);margin:38px 0 20px}
+.artbook-page p{font-size:10px;line-height:1.9;color:#6b6f64;max-width:270px}
+.artbook-page-footer{position:absolute;bottom:18px;left:30px;font-size:6px;letter-spacing:1.4px;color:#96998e}
+.artbook-empty-mark{font-size:43px;color:#c1c99b;margin-top:45px}
+.artbook-page-right h4{margin-top:12px}
+.artbook-back{width:min(100%,560px);min-height:330px;background:#243c34;color:#d8f36a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;box-shadow:0 18px 35px #17231d30;animation:artbookIn .35s ease both}
+.artbook-back-mark{font:500 55px var(--serif);border:1px solid #84917e;border-radius:50%;width:105px;height:105px;display:grid;place-items:center}
+.artbook-back p{text-align:center;font:500 23px/1.5 var(--serif);letter-spacing:2px}
+.artbook-back>span:last-child{font:700 8px var(--sans);letter-spacing:2px;color:#e8e9df}
+.artbook-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px auto 0;max-width:760px}
+.artbook-controls button{border:0;background:transparent;color:#596b4d;font:700 8px var(--sans);letter-spacing:1px;padding:10px 0;cursor:pointer}
+.artbook-controls button:disabled{opacity:.3;cursor:default}
+.artbook-controls span{font-size:7px;letter-spacing:1.2px;font-weight:800;color:#777b70;text-align:center}
+.artbook-footnote{font-size:9px;line-height:1.7;color:#777b70;text-align:center;margin:15px auto 0;max-width:540px}
+@keyframes artbookIn{from{opacity:0;transform:rotateY(7deg) translateY(8px)}to{opacity:1;transform:rotateY(0) translateY(0)}}
+@media(max-width:650px){.artbook-section{padding:18px 12px}.artbook-stage{min-height:330px;padding:18px 8px}.artbook-cover{min-height:300px}.artbook-cover-inner{min-height:276px;padding:22px}.artbook-cover h4{font-size:48px;margin-top:48px}.artbook-open{right:18px;bottom:18px;padding:9px}.artbook-spread{min-height:330px}.artbook-page{min-height:330px;padding:28px 16px 38px}.artbook-page h4{font-size:26px;margin-top:35px}.artbook-page p{font-size:9px}.artbook-page-footer{left:16px;font-size:5px}.artbook-page-number{right:12px}.artbook-controls span{font-size:6px}}
