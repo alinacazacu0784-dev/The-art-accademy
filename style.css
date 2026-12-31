@@ -120,3 +120,6 @@
 .video-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:3px}
 .video-playlist-link{display:inline-block;font-size:10px;line-height:1.5;color:#596b50;text-decoration:none;border-bottom:1px solid #b7c0ad;padding-bottom:3px}
 .video-playlist-link:hover{color:#303b2b;border-color:#596b50}
+
+.video-link-group{display:block;margin:10px 0 1px;font-size:8px;letter-spacing:1.35px;font-weight:600;color:#858b78}
+.celebrity-links .video-link-group:first-child{margin-top:0}
