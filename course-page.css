@@ -44,3 +44,13 @@
 .final-artwork-preview img{display:block;width:100%;max-height:240px;object-fit:contain;background:#fff}
 .final-artwork-status{font-size:10px!important;color:#737b64!important;margin:12px 0}
 .final-artwork-panel .primary-button{border:0;background:#20231f;color:#fff;padding:13px 18px;font:700 9px 'DM Sans',sans-serif;cursor:pointer}
+
+/* Optional moderated submission to Students' Works */
+.share-artwork-box{margin:22px 0;padding:20px;background:#f0f1e9;border:1px solid #dfe2d4;display:grid;gap:10px}
+.share-artwork-box h4{font:600 23px var(--serif);margin:0}
+.share-artwork-box>p{font-size:11px;line-height:1.75;color:#62665d;margin:0 0 5px}
+.share-artwork-box>label:not(.share-consent){font-size:9px;letter-spacing:1px;font-weight:800;color:#555a51}
+.share-artwork-box input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #d8dbce;background:#fff;font:12px var(--sans)}
+.share-consent{display:flex;align-items:flex-start;gap:9px;font-size:10px;line-height:1.6;color:#555a51}
+.share-consent input{margin-top:2px;accent-color:#263d35}
+.share-artwork-box button:disabled{opacity:.45;cursor:not-allowed}
