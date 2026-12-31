@@ -59,3 +59,10 @@
 
 /* COLORED PENCILS COURSE CARD */
 .art-pencils{background:#e8e7df}.mini-pencils{font:110px var(--serif);color:#78916e;transform:rotate(-25deg);text-shadow:18px 4px 0 #e77b5d,-17px 9px 0 #d9b75d}
+
+/* Colored pencils card in the main Explore courses grid */
+.image-pencils{background:#e8e7df;position:relative;overflow:hidden}
+.pencils-art{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;padding:25px}
+.pencils-art span{display:grid;place-items:center;width:34px;height:170px;border-radius:4px 4px 2px 2px;background:#d96d59;color:#f8f7f2;font:28px var(--serif);transform:rotate(-18deg);box-shadow:inset 0 -12px 0 #b95a49}
+.pencils-art span:nth-child(2){background:#78916e;transform:rotate(0deg);box-shadow:inset 0 -12px 0 #5c7553}
+.pencils-art span:nth-child(3){background:#d9b75d;transform:rotate(18deg);box-shadow:inset 0 -12px 0 #b99945}
