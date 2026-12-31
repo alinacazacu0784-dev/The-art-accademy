@@ -70,5 +70,21 @@ $("artUpload").addEventListener("change",e=>{const file=e.target.files[0];if(!fi
 function renderGallery(){$("artGallery").innerHTML=state.art.length?state.art.map(a=>'<div class="art-tile"><img src="'+a.src+'" alt="Artwork added to your personal gallery"><button data-remove-art="'+a.id+'" aria-label="Remove artwork">×</button></div>').join(""):'<div class="gallery-empty"><span>◌</span><p>Your gallery is waiting for its first artwork.</p></div>'}
 $("artGallery").addEventListener("click",e=>{const b=e.target.closest("[data-remove-art]");if(!b)return;state.art=state.art.filter(a=>String(a.id)!==b.dataset.removeArt);save();renderGallery()});
 $("certificateList").addEventListener("click",e=>{const b=e.target.closest("[data-certificate]");if(!b)return;const k=b.dataset.certificate,c=courses[k],w=window.open("","_blank");if(!w)return;w.document.write('<!doctype html><html><head><title>Certificate — The Art Academy</title><style>body{font-family:Georgia,serif;background:#f6f5f1;color:#171916;display:grid;place-items:center;min-height:95vh;text-align:center}.paper{border:8px double #b8bd9b;padding:55px;max-width:700px}.small{font:11px Arial;letter-spacing:3px}.name{font-size:42px;font-style:italic}.course{font-size:28px;color:#df795f}button{padding:12px 20px;margin-top:25px}</style></head><body><div class="paper"><p class="small">THE ART ACADEMY</p><h1>Certificate of Completion</h1><p>This certificate is presented to</p><div class="name">'+(state.name||"Creative Learner").replace(/[&<>"]/g,"")+'</div><p>for completing the course</p><div class="course">'+c.title+'</div><p class="small">LEARN · EXPLORE · CREATE</p><button onclick="window.print()">Print certificate</button></div></body></html>');w.document.close()});
+
+const artbookState={pages:0};
+function renderArtbook(){
+  $("artbookCover").hidden=artbookState.pages!==0;
+  $("artbookSpread").hidden=artbookState.pages!==1;
+  $("artbookBack").hidden=artbookState.pages!==2;
+  $("artbookPrev").disabled=artbookState.pages===0;
+  $("artbookNext").disabled=artbookState.pages===2;
+  $("artbookPageLabel").textContent=["COVER · VOLUME 01","PAGES 01–02","END OF VOLUME 01"][artbookState.pages];
+  $("artbookNext").textContent=artbookState.pages===0?"OPEN BOOK ↗":artbookState.pages===1?"NEXT PAGE ↗":"END OF BOOK";
+}
+$("artbookOpen").addEventListener("click",()=>{artbookState.pages=1;renderArtbook()});
+$("artbookPrev").addEventListener("click",()=>{artbookState.pages=Math.max(0,artbookState.pages-1);renderArtbook()});
+$("artbookNext").addEventListener("click",()=>{artbookState.pages=Math.min(2,artbookState.pages+1);renderArtbook()});
+renderArtbook();
+
 render();showQuiz();
 })();
