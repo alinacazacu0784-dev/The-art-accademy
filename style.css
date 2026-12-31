@@ -123,3 +123,6 @@
 
 .video-link-group{display:block;margin:10px 0 1px;font-size:8px;letter-spacing:1.35px;font-weight:600;color:#858b78}
 .celebrity-links .video-link-group:first-child{margin-top:0}
+
+.video-favorite{background:linear-gradient(135deg,#e9d8d2,#eee8df)}.video-favorite>b{color:#a76c64;font-size:82px}
+.character-links .video-link-group{margin-top:11px}
