@@ -172,6 +172,32 @@
         </div>
         <div class="artbook-controls"><button type="button" id="artbookPrev" disabled>← PREVIOUS</button><span id="artbookPageLabel">COVER · VOLUME 01</span><button type="button" id="artbookNext">OPEN BOOK ↗</button></div>
         <p class="artbook-footnote">Only approved artworks appear here. New pages are added as the community collection grows.</p>
+        <div class="student-submit-panel">
+          <div><p class="eyebrow">SHARE YOUR PRACTICE</p><h3>Submit an artwork</h3><p>Share a drawing, painting or creative project with the community. Your work stays private while it is reviewed. Only approved works appear in Students’ Works.</p><p class="submission-safety-note">Use a nickname rather than your full name. Do not include your school, address, contact details or other private information in your artwork or description.</p></div>
+          <form id="studentArtworkForm" class="museum-form">
+            <label>Artwork title<input id="studentArtworkTitle" maxlength="100" required placeholder="Title of your work"></label>
+            <label>Artist name or nickname<input id="studentArtworkArtist" maxlength="60" required placeholder="A nickname to credit you"></label>
+            <label>Category<select id="studentArtworkCategory" required><option value="">Choose a category</option><option>Drawing / Illustration</option><option>Painting</option><option>Photography</option><option>Digital art</option><option>Mixed media</option><option>Other</option></select></label>
+            <label>About your artwork <span>(optional)</span><textarea id="studentArtworkDescription" maxlength="300" rows="3" placeholder="Materials or techniques used (no personal details)"></textarea></label>
+            <label>Artwork image<input id="studentArtworkImage" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+            <label class="museum-consent"><input id="studentArtworkConsent" type="checkbox" required><span>I created this work or have permission to share it. I agree that it may be displayed publicly if approved. If I am under 18, I have permission from a parent or guardian to submit it for possible public display. I understand it will stay private until approval.</span></label>
+            <button class="primary-button" id="studentArtworkSubmit" type="submit">Submit for review ↗</button><p id="studentArtworkStatus" class="museum-status" aria-live="polite"></p>
+          </form>
+        </div>
+        <section class="artwork-review-panel" id="artworkReviewPanel">
+          <div class="hub-heading"><div><p class="eyebrow">ACADEMY ADMINISTRATION</p><h3>Artwork review desk</h3></div><span class="hub-note">PRIVATE · ADMIN ACCESS ONLY</span></div>
+          <p class="review-intro">Sign in with the academy administrator account to review submissions. Only an approved administrator can see pending artwork or publish it.</p>
+          <form id="artworkAdminLogin" class="review-login">
+            <label>Administrator email<input id="artworkAdminEmail" type="email" autocomplete="username" required placeholder="Admin email"></label>
+            <label>Password<input id="artworkAdminPassword" type="password" autocomplete="current-password" required placeholder="Password"></label>
+            <button class="primary-button" id="artworkAdminLoginButton" type="submit">Sign in to review ↗</button>
+            <p id="artworkAdminLoginStatus" class="museum-status" aria-live="polite"></p>
+          </form>
+          <div id="artworkAdminWorkspace" hidden>
+            <div class="review-toolbar"><p id="artworkAdminIdentity">Administrator</p><button type="button" class="text-button" id="artworkAdminLogout">Sign out</button></div>
+            <div id="artworkPendingList" class="artwork-pending-list"><p class="museum-empty">Loading submissions…</p></div>
+          </div>
+        </section>
       </section>
     </section>
     <div class="lesson-modal" id="lessonModal" aria-hidden="true"><div class="lesson-dialog" role="dialog" aria-modal="true" aria-labelledby="lessonTitle"><button class="modal-close" id="closeLesson" aria-label="Close lesson">×</button><p class="eyebrow" id="lessonKicker">THE ART ACADEMY / LESSON 01</p><h2 id="lessonTitle">Welcome to the course</h2><div class="lesson-progress"><span id="lessonProgress"></span></div><p class="lesson-copy" id="lessonCopy"></p><div class="lesson-tip" id="lessonTip"></div><div class="lesson-actions"><button class="under-link" id="previousLesson">← Previous</button><button class="primary-button" id="completeLesson">Mark as complete <span>↗</span></button><button class="under-link" id="nextLesson">Next lesson →</button></div></div></div>
