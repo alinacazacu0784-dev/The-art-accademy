@@ -172,8 +172,10 @@ async function reviewStudentArtwork(id,decision,button){
  if(decision==="approved"){
   const ext=work.image_path.split(".").pop();
   publicPath="approved/"+id+"."+ext;
-  const {error:copyError}=await artbookDb.storage.from("student-artworks-pending").copy(work.image_path,publicPath,{destinationBucket:"student-artworks-public"});
-  if(copyError){alert("The image could not be published. The submission is still pending.");button.disabled=false;return}
+  const {data:file,error:downloadError}=await artbookDb.storage.from("student-artworks-pending").download(work.image_path);
+  if(downloadError||!file){alert("The private image could not be opened. The submission is still pending.");button.disabled=false;return}
+  const {error:uploadError}=await artbookDb.storage.from("student-artworks-public").upload(publicPath,file,{contentType:file.type||"image/"+(ext==="jpg"?"jpeg":ext),upsert:false});
+  if(uploadError){alert("The image could not be published. The submission is still pending.");button.disabled=false;return}
  }
  const update={status:decision,reviewed_at:new Date().toISOString()};
  if(decision==="approved")update.public_image_path=publicPath;
