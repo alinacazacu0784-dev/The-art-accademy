@@ -19,6 +19,7 @@
     <nav class="nav" id="nav">
       <a href="#courses" data-i18n="navCourses">Explore</a>
       <a href="#student-hub">Student space</a>
+      <a href="#student-artbook">Students’ Works</a>
       <a href="#path" data-i18n="navPath">Learning paths</a>
       <a href="#studio" data-i18n="navStudio">Color studio</a>
       <a href="#about" data-i18n="navAbout">Our approach</a>
@@ -89,7 +90,26 @@
         <section class="practice-panel"><div class="hub-heading"><div><p class="eyebrow">02 / TEST YOUR KNOWLEDGE</p><h3>Quick art challenge</h3></div><span class="challenge-mark">✎</span></div><p id="quizQuestion">Which three colors are traditionally called primary colors in basic paint mixing?</p><div class="quiz-options" id="quizOptions"><button data-answer="wrong">Green, orange and purple</button><button data-answer="correct">Red, yellow and blue</button><button data-answer="wrong">Pink, teal and brown</button></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose an answer to check your knowledge.</p><button class="text-button" id="nextQuiz">Try another question ↗</button></section>
         <section class="certificate-panel"><p class="eyebrow">03 / YOUR ACHIEVEMENTS</p><div class="certificate-icon">✧</div><h3>Your creative milestones</h3><p>Complete all three lessons in a course to unlock its completion certificate.</p><div id="certificateList" class="certificate-list"><span>Certificates will appear here as you complete courses.</span></div></section>
       </div>
-      <section class="gallery-panel" id="student-gallery"><div class="hub-heading"><div><p class="eyebrow">04 / THE STUDENT GALLERY</p><h3>Works in progress</h3></div><label class="gallery-upload">＋ Add your artwork<input id="artUpload" type="file" accept="image/*"></label></div><p class="gallery-intro">Keep a small collection of your creative experiments. Your uploads stay in this browser and are not published online.</p><div id="artGallery" class="art-gallery"><div class="gallery-empty"><span>◌</span><p>Your gallery is waiting for its first artwork.</p></div></div></section>
+      <section class="gallery-panel" id="student-gallery"><div class="hub-heading"><div><p class="eyebrow">04 / YOUR PRIVATE ARCHIVE</p><h3>My artwork archive</h3></div><label class="gallery-upload">＋ Add your artwork<input id="artUpload" type="file" accept="image/*"></label></div><p class="gallery-intro">A private collection saved only in this browser. These images are not sent to or displayed in Students’ Works.</p><div id="artGallery" class="art-gallery"><div class="gallery-empty"><span>◌</span><p>Your gallery is waiting for its first artwork.</p></div></div></section>
+
+      <section class="artbook-section" id="student-artbook">
+        <div class="hub-heading"><div><p class="eyebrow">05 / THE COMMUNITY COLLECTION</p><h3>Students’ Works</h3></div><span class="hub-note">VOLUME 01 · THE ARTBOOK</span></div>
+        <p class="artbook-intro">A shared collection of creativity from across The Art Academy. Every artwork will be included only after it has been reviewed and approved.</p>
+        <div class="artbook-stage">
+          <div class="artbook-cover" id="artbookCover"><div class="artbook-cover-inner">
+            <span class="artbook-small">THE ART ACADEMY PRESENTS</span><span class="artbook-cover-mark">✳</span>
+            <h4>Students’<br><em>Works</em></h4><span class="artbook-volume">A COLLECTION OF CREATIVITY<br>VOLUME 01</span>
+            <button type="button" class="artbook-open" id="artbookOpen">OPEN THE BOOK <span>↗</span></button>
+          </div></div>
+          <div class="artbook-spread" id="artbookSpread" hidden>
+            <article class="artbook-page artbook-page-left"><span class="artbook-page-number">01</span><span class="artbook-page-kicker">A NOTE FROM THE ACADEMY</span><h4>Every artist<br>has a story.</h4><p>This book celebrates the ideas, experiments and finished works created by our learning community.</p><p>Different styles. Different ways of seeing. One shared love of making.</p><span class="artbook-page-footer">THE ART ACADEMY · VOLUME 01</span></article>
+            <article class="artbook-page artbook-page-right"><span class="artbook-page-number">02</span><div class="artbook-empty-mark">✳</div><h4>The first works<br>are being curated.</h4><p>Approved student artworks will appear on these pages. Each creator will be credited according to the name they choose to share.</p><span class="artbook-page-footer">A SPACE FOR EVERY KIND OF ART</span></article>
+          </div>
+          <div class="artbook-back" id="artbookBack" hidden><span class="artbook-back-mark">A / A</span><p>KEEP LOOKING.<br>KEEP MAKING.</p><span>THE ART ACADEMY</span></div>
+        </div>
+        <div class="artbook-controls"><button type="button" id="artbookPrev" disabled>← PREVIOUS</button><span id="artbookPageLabel">COVER · VOLUME 01</span><button type="button" id="artbookNext">OPEN BOOK ↗</button></div>
+        <p class="artbook-footnote">The book design is ready. Shared submissions and your approval process will be connected before student artworks are published.</p>
+      </section>
     </section>
     <div class="lesson-modal" id="lessonModal" aria-hidden="true"><div class="lesson-dialog" role="dialog" aria-modal="true" aria-labelledby="lessonTitle"><button class="modal-close" id="closeLesson" aria-label="Close lesson">×</button><p class="eyebrow" id="lessonKicker">THE ART ACADEMY / LESSON 01</p><h2 id="lessonTitle">Welcome to the course</h2><div class="lesson-progress"><span id="lessonProgress"></span></div><p class="lesson-copy" id="lessonCopy"></p><div class="lesson-tip" id="lessonTip"></div><div class="lesson-actions"><button class="under-link" id="previousLesson">← Previous</button><button class="primary-button" id="completeLesson">Mark as complete <span>↗</span></button><button class="under-link" id="nextLesson">Next lesson →</button></div></div></div>
   </main>
