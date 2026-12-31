@@ -126,3 +126,29 @@
 
 .video-favorite{background:linear-gradient(135deg,#e9d8d2,#eee8df)}.video-favorite>b{color:#a76c64;font-size:82px}
 .character-links .video-link-group{margin-top:11px}
+
+/* STUDENT WORK SUBMISSION AND PRIVATE REVIEW DESK */
+.student-submit-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;margin-top:35px;padding:32px;background:#f8f7f2;border:1px solid #dfe1d7}
+.student-submit-panel h3,.artwork-review-panel h3{font:500 30px/1.1 var(--serif);margin:0 0 10px;color:#292d26}
+.student-submit-panel>div>p:not(.eyebrow),.review-intro{font-size:11px;line-height:1.85;color:#687064}
+.submission-safety-note{margin-top:18px;padding-left:13px;border-left:2px solid #9aa58d}
+.artwork-review-panel{margin-top:35px;padding:30px;background:#e8e9e1;border:1px solid #d6d9ce}
+.review-login{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin-top:20px}
+.review-login label{font-size:10px;font-weight:700;letter-spacing:.6px;color:#596052}
+.review-login input{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #d5d8ce;background:#fff;font:12px var(--sans)}
+.review-login button{grid-column:1/-1;justify-self:start}
+.review-toolbar{display:flex;align-items:center;justify-content:space-between;margin:22px 0}
+.review-toolbar p{font-size:11px;color:#596052}
+.artwork-pending-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.artwork-pending-card{background:#faf9f5;border:1px solid #dfe1d7;padding:12px;min-width:0}
+.artwork-pending-preview{height:190px;background:#e8e7df;display:grid;place-items:center}
+.artwork-pending-preview img{width:100%;height:100%;object-fit:contain}
+.artwork-pending-copy{padding:12px 2px 3px}
+.artwork-pending-copy .eyebrow{font-size:8px;color:#828875;margin:0 0 7px}
+.artwork-pending-copy h4{font:22px var(--serif);margin:0 0 5px}
+.artwork-pending-copy>p:not(.eyebrow){font-size:10px;color:#6b7166}
+.artwork-review-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.artwork-review-actions .primary-button{font-size:9px;padding:11px 13px}
+.artwork-reject{border:1px solid #a6a99d;background:transparent;color:#555b50;padding:10px 13px;font:700 9px var(--sans);cursor:pointer}
+.artwork-review-panel [hidden],.review-login[hidden]{display:none!important}
+@media(max-width:700px){.student-submit-panel{grid-template-columns:1fr;padding:20px;gap:15px}.artwork-review-panel{padding:20px}.review-login{grid-template-columns:1fr}.review-login button{grid-column:auto}.artwork-pending-list{grid-template-columns:1fr}}
